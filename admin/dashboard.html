@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Back Office – LenceCraft</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">📸 LenceCraft</h2>
+      <nav>
+        <ul>
+          <li><a href="#">🏠 Dashboard</a></li>
+          <li><a href="#">📂 Photos</a></li>
+          <li><a href="#">👤 Utilisateurs</a></li>
+          <li><a href="#">⚙️ Paramètres</a></li>
+          <li><a href="#">🚪 Déconnexion</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <h1> Gestion des Photos</h1>
+      </header>
+
+      <section class="content">
+        <!-- Formulaire Upload -->
+        <form id="photoForm" enctype="multipart/form-data" class="card">
+          <h2>Ajouter une Photo</h2>
+          <input type="text" name="title" placeholder="Titre de la photo" required />
+          <input type="file" name="photo" accept="image/*" required />
+          <button type="submit">Upload</button>
+        </form>
+
+        <!-- Galerie CRUD -->
+        <div id="gallery" class="gallery-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

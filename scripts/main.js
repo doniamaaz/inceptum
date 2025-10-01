@@ -43,4 +43,5 @@ window.addEventListener('scroll', () => {
     });
 });
 
+
 // Mobile menu toggle (to be implemented if needed)

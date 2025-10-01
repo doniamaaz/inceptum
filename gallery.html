@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery – LenceCraft</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <span class="logo-lence">Lence</span><span class="logo-craft">Craft</span>
+    </div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="gallery-container">
+    <h2>Photo Gallery</h2>
+    <div id="gallery" class="gallery-grid"></div>
+  </main>
+
+  <script>
+    function loadGallery() {
+      fetch("php/fetch.php")
+        .then((res) => res.json())
+        .then((data) => {
+          const gallery = document.getElementById("gallery");
+          gallery.innerHTML = "";
+          data.forEach((photo) => {
+            gallery.innerHTML += `
+              <div class="gallery-item">
+                <h4>${photo.title}</h4>
+<img src="uploads/${photo.filename}" alt="${photo.title}">
+              </div>
+            `;
+          });
+        });
+    }
+
+    loadGallery();
+  </script>
+</body>
+</html>
